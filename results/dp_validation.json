@@ -1,0 +1,289 @@
+{
+  "_id": "5a8b57f25542995d1e6f1371",
+  "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+  "keywords": [
+    "scott",
+    "derrickson",
+    "wood",
+    "same",
+    "nationality"
+  ],
+  "candidate_count": 12,
+  "evidence_units": [
+    {
+      "index": 0,
+      "title": "Ed Wood (film)",
+      "sentence_id": 0,
+      "length": 29,
+      "keywords": [
+        "wood"
+      ],
+      "mask": 4
+    },
+    {
+      "index": 1,
+      "title": "Ed Wood (film)",
+      "sentence_id": 1,
+      "length": 32,
+      "keywords": [
+        "wood"
+      ],
+      "mask": 4
+    },
+    {
+      "index": 2,
+      "title": "Ed Wood (film)",
+      "sentence_id": 2,
+      "length": 20,
+      "keywords": [
+        "wood"
+      ],
+      "mask": 4
+    },
+    {
+      "index": 3,
+      "title": "Scott Derrickson",
+      "sentence_id": 0,
+      "length": 15,
+      "keywords": [
+        "scott",
+        "derrickson"
+      ],
+      "mask": 3
+    },
+    {
+      "index": 4,
+      "title": "Scott Derrickson",
+      "sentence_id": 1,
+      "length": 8,
+      "keywords": [
+        "scott",
+        "derrickson"
+      ],
+      "mask": 3
+    },
+    {
+      "index": 5,
+      "title": "Scott Derrickson",
+      "sentence_id": 2,
+      "length": 34,
+      "keywords": [
+        "scott",
+        "derrickson"
+      ],
+      "mask": 3
+    },
+    {
+      "index": 6,
+      "title": "Woodson, Arkansas",
+      "sentence_id": 0,
+      "length": 17,
+      "keywords": [],
+      "mask": 0
+    },
+    {
+      "index": 7,
+      "title": "Woodson, Arkansas",
+      "sentence_id": 1,
+      "length": 10,
+      "keywords": [],
+      "mask": 0
+    },
+    {
+      "index": 8,
+      "title": "Woodson, Arkansas",
+      "sentence_id": 2,
+      "length": 16,
+      "keywords": [],
+      "mask": 0
+    },
+    {
+      "index": 9,
+      "title": "Woodson, Arkansas",
+      "sentence_id": 3,
+      "length": 32,
+      "keywords": [
+        "wood"
+      ],
+      "mask": 4
+    },
+    {
+      "index": 10,
+      "title": "Woodson, Arkansas",
+      "sentence_id": 4,
+      "length": 19,
+      "keywords": [
+        "wood"
+      ],
+      "mask": 4
+    },
+    {
+      "index": 11,
+      "title": "Tyler Bates",
+      "sentence_id": 0,
+      "length": 22,
+      "keywords": [],
+      "mask": 0
+    }
+  ],
+  "subset_count": 4096,
+  "budget_results": [
+    {
+      "budget": 60,
+      "exhaustive": {
+        "subset_count": 4096,
+        "feasible_subset_count": 188,
+        "optimal_result": {
+          "selected_indices": [
+            4,
+            10
+          ],
+          "total_length": 27,
+          "covered_mask": 7,
+          "coverage_count": 3
+        },
+        "optimal_selected_indices": [
+          [
+            4,
+            10
+          ]
+        ],
+        "optimal_solution_count": 1
+      },
+      "dp_result": {
+        "selected_indices": [
+          4,
+          10
+        ],
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "direct_path_result": {
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "checks": {
+        "optimal_coverage_count_equal": true,
+        "optimal_total_length_equal": true,
+        "optimal_covered_mask_equal": true,
+        "selected_indices_valid": true,
+        "selected_indices_in_original_order": true,
+        "no_duplicate_indices": true,
+        "selection_is_enumerated_optimum": true,
+        "path_length_consistent": true,
+        "path_mask_consistent": true,
+        "path_coverage_count_consistent": true,
+        "within_budget": true
+      },
+      "failure_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "budget": 120,
+      "exhaustive": {
+        "subset_count": 4096,
+        "feasible_subset_count": 1790,
+        "optimal_result": {
+          "selected_indices": [
+            4,
+            10
+          ],
+          "total_length": 27,
+          "covered_mask": 7,
+          "coverage_count": 3
+        },
+        "optimal_selected_indices": [
+          [
+            4,
+            10
+          ]
+        ],
+        "optimal_solution_count": 1
+      },
+      "dp_result": {
+        "selected_indices": [
+          4,
+          10
+        ],
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "direct_path_result": {
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "checks": {
+        "optimal_coverage_count_equal": true,
+        "optimal_total_length_equal": true,
+        "optimal_covered_mask_equal": true,
+        "selected_indices_valid": true,
+        "selected_indices_in_original_order": true,
+        "no_duplicate_indices": true,
+        "selection_is_enumerated_optimum": true,
+        "path_length_consistent": true,
+        "path_mask_consistent": true,
+        "path_coverage_count_consistent": true,
+        "within_budget": true
+      },
+      "failure_reasons": [],
+      "status": "PASS"
+    },
+    {
+      "budget": 240,
+      "exhaustive": {
+        "subset_count": 4096,
+        "feasible_subset_count": 4093,
+        "optimal_result": {
+          "selected_indices": [
+            4,
+            10
+          ],
+          "total_length": 27,
+          "covered_mask": 7,
+          "coverage_count": 3
+        },
+        "optimal_selected_indices": [
+          [
+            4,
+            10
+          ]
+        ],
+        "optimal_solution_count": 1
+      },
+      "dp_result": {
+        "selected_indices": [
+          4,
+          10
+        ],
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "direct_path_result": {
+        "total_length": 27,
+        "covered_mask": 7,
+        "coverage_count": 3
+      },
+      "checks": {
+        "optimal_coverage_count_equal": true,
+        "optimal_total_length_equal": true,
+        "optimal_covered_mask_equal": true,
+        "selected_indices_valid": true,
+        "selected_indices_in_original_order": true,
+        "no_duplicate_indices": true,
+        "selection_is_enumerated_optimum": true,
+        "path_length_consistent": true,
+        "path_mask_consistent": true,
+        "path_coverage_count_consistent": true,
+        "within_budget": true
+      },
+      "failure_reasons": [],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

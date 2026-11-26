@@ -1,6 +1,6 @@
 # Evidence Selection using Greedy and Dynamic Programming
 
-算法课程第五次大作业。已完成 Stage 1 数据预处理和 Stage 2 三种证据选择算法及基础单元测试；尚未进行正式 benchmark，不包含实验报告。
+算法课程第五次大作业。已完成 Stage 1 数据预处理、Stage 2 三种算法及基础单元测试、Stage 3 真实小实例 DP 枚举验证；尚未进行正式 benchmark，不包含实验报告。
 
 ## 环境和运行
 
@@ -53,6 +53,9 @@ PYTHON
 - `tests/test_preprocess.py`：使用合成数据检查预处理规则及标注隔离。
 - `src/algorithms.py`：统一不可变结果类型及三种预算内关键词覆盖算法。
 - `tests/test_algorithms.py`：人工用例验证算法、并列规则及回溯。
+- `src/validate_dp.py`：固定真实小实例的独立子集枚举及 DP 一致性检查入口。
+- `tests/test_validate_dp.py`：枚举规则、并列最优集合及失败检测测试。
+- `results/dp_validation.json`：真实验证实例、逐预算结果和全部检查项，不含评测标注。
 - `results/sample_ids.json`：原始顺序前 100 题的 ID。
 - `results/preprocess_output.txt`：本次真实预处理的完整控制台输出。
 - `report/`：仅保留空目录供后续使用，当前没有报告。
@@ -200,4 +203,53 @@ Greedy 非全局最优反例：关键词为 a、b、c、d，预算为 6。
 实际运行：Greedy 首选比例 3/4 的单元 0，余下预算 2，返回
 `SelectionResult((0,), 4, 7, 3)`；DP 返回
 `SelectionResult((1, 2), 6, 15, 4)`。
-Stage 2 到此停止，未实现开放改进方案或 Stage 3。
+Stage 2 未实现开放改进方案；Stage 3 验证见下节。
+
+
+## Stage 3：真实小实例的 DP 枚举验证
+
+固定使用原始 JSON 第一题，检查其 ID 为 `5a8b57f25542995d1e6f1371`，完整问题为
+`Were Scott Derrickson and Ed Wood of the same nationality?`。
+调用已有 `build_selection_input`，保留完整关键词
+`["scott", "derrickson", "wood", "same", "nationality"]` 及原有 bit 编码，
+仅将 evidence_units 截取为原始顺序前 12 个，并检查数量恰为 12。
+预算固定为 60、120、240。
+
+```sh
+python3 -m src.validate_dp
+python3 -m unittest discover -s tests -v
+```
+
+枚举模块对每个预算独立遍历从 0 到 4095 的子集编号（含空集）。
+每个子集重新扫描全部候选，直接累加长度、按位或 mask 并计算覆盖数，
+不调用 DP 内部函数，不用 DP 结果引导枚举。
+预算过滤后按覆盖数降序、长度升序、最终 mask 升序比较，记录所有仍并列的最优集合。
+JSON 中的 optimal_result 为按子集编号升序首次遇到的最优结果，
+optimal_selected_indices 列出全部并列集合；不强制 DP 选择该代表集合。
+
+验证逐项比较最优覆盖数、最小长度、最终 mask，并确认 DP 的集合属于枚举最优集合。
+另用原始单元直接计算回溯路径的长度及 mask，检查覆盖数、索引有效性、
+原始顺序、无重复和预算可行性。任一不一致均在 failure_reasons 中记录失败检查名，
+输出 FAIL 并以非零退出码结束。文件缺失或固定实例不匹配也输出失败信息。
+控制台打印完整结构化结果，并写入 `results/dp_validation.json`；不保存 answer 或 supporting_facts。
+
+暴力枚举时间复杂度为 **O(n·2^n)**，n 是小实例候选单元数。
+逐个产生子集使用 O(n) 临时空间；为保留所有并列最优集合，
+最坏结果存储空间为 O(n·2^n)。不缓存全部可行子集。
+真实小实例的枚举一致性验证是实验正确性检查，不能替代 DP 状态转移的理论正确性证明。
+
+实际运行结果（每个预算均枚举 4096 个子集）：
+
+| 预算 | 可行子集数 | 枚举选中 index | DP 选中 index | 最优覆盖数 | 最小总长度 | 最终 mask | 并列最优解数 | 结果 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 60 | 188 | [4, 10] | [4, 10] | 3 | 27 | 7 | 1 | PASS |
+| 120 | 1790 | [4, 10] | [4, 10] | 3 | 27 | 7 | 1 | PASS |
+| 240 | 4093 | [4, 10] | [4, 10] | 3 | 27 | 7 | 1 | PASS |
+
+三个预算各 11 项一致性检查全部为 true。单元 4 的标题为 Scott Derrickson，
+sentence_id 为 1，长度 8，mask 为 3；单元 10 的标题为 Woodson, Arkansas，
+sentence_id 为 4，长度 19，mask 为 4。
+前 12 个单元的 mask 并集仅为 7，因此即使增大预算也无法覆盖 same 和 nationality。
+
+本阶段新增 11 项测试，加上原有 29 项，共 **40 项全部通过**。
+仅验证了上述固定小实例，未进行正式 100 题 benchmark，未实现开放改进方案或 Stage 4。
