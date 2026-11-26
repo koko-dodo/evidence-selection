@@ -1,0 +1,393 @@
+{
+  "transitions": [
+    {
+      "method": "static_ranking",
+      "from_budget": 60,
+      "to_budget": 120,
+      "coverage": {
+        "increase": 49,
+        "unchanged": 50,
+        "decrease": 1
+      },
+      "evidence_recall": {
+        "increase": 37,
+        "unchanged": 62,
+        "decrease": 1
+      },
+      "full_evidence_transitions": {
+        "False->False": 72,
+        "False->True": 18,
+        "True->False": 0,
+        "True->True": 10
+      },
+      "avg_length_delta": 59.49,
+      "avg_runtime_ms_delta": 0.00023834999999999997
+    },
+    {
+      "method": "static_ranking",
+      "from_budget": 120,
+      "to_budget": 240,
+      "coverage": {
+        "increase": 32,
+        "unchanged": 68,
+        "decrease": 0
+      },
+      "evidence_recall": {
+        "increase": 26,
+        "unchanged": 74,
+        "decrease": 0
+      },
+      "full_evidence_transitions": {
+        "False->False": 59,
+        "False->True": 13,
+        "True->False": 0,
+        "True->True": 28
+      },
+      "avg_length_delta": 118.91,
+      "avg_runtime_ms_delta": 0.00072995
+    },
+    {
+      "method": "greedy",
+      "from_budget": 60,
+      "to_budget": 120,
+      "coverage": {
+        "increase": 62,
+        "unchanged": 38,
+        "decrease": 0
+      },
+      "evidence_recall": {
+        "increase": 21,
+        "unchanged": 79,
+        "decrease": 0
+      },
+      "full_evidence_transitions": {
+        "False->False": 83,
+        "False->True": 13,
+        "True->False": 0,
+        "True->True": 4
+      },
+      "avg_length_delta": 21.98,
+      "avg_runtime_ms_delta": 0.02116369
+    },
+    {
+      "method": "greedy",
+      "from_budget": 120,
+      "to_budget": 240,
+      "coverage": {
+        "increase": 5,
+        "unchanged": 95,
+        "decrease": 0
+      },
+      "evidence_recall": {
+        "increase": 3,
+        "unchanged": 97,
+        "decrease": 0
+      },
+      "full_evidence_transitions": {
+        "False->False": 82,
+        "False->True": 1,
+        "True->False": 0,
+        "True->True": 17
+      },
+      "avg_length_delta": 1.9,
+      "avg_runtime_ms_delta": 0.0031729899999999997
+    },
+    {
+      "method": "dynamic_programming",
+      "from_budget": 60,
+      "to_budget": 120,
+      "coverage": {
+        "increase": 54,
+        "unchanged": 46,
+        "decrease": 0
+      },
+      "evidence_recall": {
+        "increase": 17,
+        "unchanged": 79,
+        "decrease": 4
+      },
+      "full_evidence_transitions": {
+        "False->False": 82,
+        "False->True": 10,
+        "True->False": 2,
+        "True->True": 6
+      },
+      "avg_length_delta": 16.05,
+      "avg_runtime_ms_delta": 0.16966070999999994
+    },
+    {
+      "method": "dynamic_programming",
+      "from_budget": 120,
+      "to_budget": 240,
+      "coverage": {
+        "increase": 3,
+        "unchanged": 97,
+        "decrease": 0
+      },
+      "evidence_recall": {
+        "increase": 3,
+        "unchanged": 97,
+        "decrease": 0
+      },
+      "full_evidence_transitions": {
+        "False->False": 83,
+        "False->True": 1,
+        "True->False": 0,
+        "True->True": 16
+      },
+      "avg_length_delta": 1.02,
+      "avg_runtime_ms_delta": 0.00921636000000004
+    }
+  ],
+  "phenomenon_counts": {
+    "dp_recall_decrease_with_nondecreasing_coverage": 4,
+    "greedy_coverage_decrease": 0,
+    "greedy_recall_decrease": 0
+  },
+  "phenomena": [
+    {
+      "phenomenon": "dp_recall_decrease_with_nondecreasing_coverage",
+      "question_id": "5a85ea095542994775f606a8",
+      "from_budget": 60,
+      "to_budget": 120,
+      "before": {
+        "question_id": "5a85ea095542994775f606a8",
+        "method": "dynamic_programming",
+        "budget": 60,
+        "selected_indices": [
+          39,
+          40
+        ],
+        "total_length": 53,
+        "covered_mask": 3327,
+        "coverage_count": 10,
+        "selected_evidence_ids": [
+          [
+            "Animorphs",
+            0
+          ],
+          [
+            "Animorphs",
+            1
+          ]
+        ],
+        "evidence_recall": 0.4,
+        "full_evidence": false,
+        "runtime_ms": 23.402709
+      },
+      "after": {
+        "question_id": "5a85ea095542994775f606a8",
+        "method": "dynamic_programming",
+        "budget": 120,
+        "selected_indices": [
+          26,
+          35,
+          40,
+          43
+        ],
+        "total_length": 79,
+        "covered_mask": 4095,
+        "coverage_count": 12,
+        "selected_evidence_ids": [
+          [
+            "Animorphs",
+            1
+          ],
+          [
+            "Etiquette &amp; Espionage",
+            1
+          ],
+          [
+            "List of Square Enix companion books",
+            4
+          ],
+          [
+            "Science Fantasy (magazine)",
+            2
+          ]
+        ],
+        "evidence_recall": 0.2,
+        "full_evidence": false,
+        "runtime_ms": 24.4855
+      }
+    },
+    {
+      "phenomenon": "dp_recall_decrease_with_nondecreasing_coverage",
+      "question_id": "5a80840f554299485f59863b",
+      "from_budget": 60,
+      "to_budget": 120,
+      "before": {
+        "question_id": "5a80840f554299485f59863b",
+        "method": "dynamic_programming",
+        "budget": 60,
+        "selected_indices": [
+          13,
+          16
+        ],
+        "total_length": 41,
+        "covered_mask": 494,
+        "coverage_count": 7,
+        "selected_evidence_ids": [
+          [
+            "Jawbreaker (film)",
+            0
+          ],
+          [
+            "Rose McGowan",
+            1
+          ]
+        ],
+        "evidence_recall": 0.6666666666666666,
+        "full_evidence": false,
+        "runtime_ms": 2.467833
+      },
+      "after": {
+        "question_id": "5a80840f554299485f59863b",
+        "method": "dynamic_programming",
+        "budget": 120,
+        "selected_indices": [
+          9,
+          15,
+          17
+        ],
+        "total_length": 62,
+        "covered_mask": 510,
+        "coverage_count": 8,
+        "selected_evidence_ids": [
+          [
+            "Jawbreaker (film)",
+            1
+          ],
+          [
+            "Kay Tagal Kang Hinintay",
+            2
+          ],
+          [
+            "Kerr Smith",
+            1
+          ]
+        ],
+        "evidence_recall": 0.3333333333333333,
+        "full_evidence": false,
+        "runtime_ms": 2.509959
+      }
+    },
+    {
+      "phenomenon": "dp_recall_decrease_with_nondecreasing_coverage",
+      "question_id": "5abdf12255429976d4830a2f",
+      "from_budget": 60,
+      "to_budget": 120,
+      "before": {
+        "question_id": "5abdf12255429976d4830a2f",
+        "method": "dynamic_programming",
+        "budget": 60,
+        "selected_indices": [
+          10,
+          16
+        ],
+        "total_length": 42,
+        "covered_mask": 4087,
+        "coverage_count": 11,
+        "selected_evidence_ids": [
+          [
+            "Against the Wind (album)",
+            0
+          ],
+          [
+            "Bob Seger",
+            0
+          ]
+        ],
+        "evidence_recall": 1.0,
+        "full_evidence": true,
+        "runtime_ms": 24.00675
+      },
+      "after": {
+        "question_id": "5abdf12255429976d4830a2f",
+        "method": "dynamic_programming",
+        "budget": 120,
+        "selected_indices": [
+          10,
+          17,
+          28
+        ],
+        "total_length": 62,
+        "covered_mask": 4095,
+        "coverage_count": 12,
+        "selected_evidence_ids": [
+          [
+            "Against the Wind (album)",
+            1
+          ],
+          [
+            "Bob Seger",
+            0
+          ],
+          [
+            "Freudiana",
+            0
+          ]
+        ],
+        "evidence_recall": 0.5,
+        "full_evidence": false,
+        "runtime_ms": 24.9035
+      }
+    },
+    {
+      "phenomenon": "dp_recall_decrease_with_nondecreasing_coverage",
+      "question_id": "5ae005b555429942ec259bec",
+      "from_budget": 60,
+      "to_budget": 120,
+      "before": {
+        "question_id": "5ae005b555429942ec259bec",
+        "method": "dynamic_programming",
+        "budget": 60,
+        "selected_indices": [
+          4,
+          29
+        ],
+        "total_length": 58,
+        "covered_mask": 254,
+        "coverage_count": 7,
+        "selected_evidence_ids": [
+          [
+            "Crime and Punishment",
+            1
+          ],
+          [
+            "Lourenço Mutarelli",
+            0
+          ]
+        ],
+        "evidence_recall": 1.0,
+        "full_evidence": true,
+        "runtime_ms": 0.940792
+      },
+      "after": {
+        "question_id": "5ae005b555429942ec259bec",
+        "method": "dynamic_programming",
+        "budget": 120,
+        "selected_indices": [
+          26,
+          30
+        ],
+        "total_length": 61,
+        "covered_mask": 255,
+        "coverage_count": 8,
+        "selected_evidence_ids": [
+          [
+            "Drained",
+            0
+          ],
+          [
+            "The Birds on the Trees",
+            0
+          ]
+        ],
+        "evidence_recall": 0.0,
+        "full_evidence": false,
+        "runtime_ms": 0.949666
+      }
+    }
+  ]
+}

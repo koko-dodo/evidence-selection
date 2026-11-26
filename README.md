@@ -1,6 +1,6 @@
 # Evidence Selection using Greedy and Dynamic Programming
 
-算法课程第五次大作业。已完成 Stage 1 数据预处理、Stage 2 三种算法及基础单元测试、Stage 3 真实小实例 DP 枚举验证；尚未进行正式 benchmark，不包含实验报告。
+算法课程第五次大作业。已完成 Stage 1 数据预处理、Stage 2 三种算法及基础单元测试、Stage 3 真实小实例 DP 枚举验证及 Stage 4 正式 benchmark 和证据分析；不包含实验报告。
 
 ## 环境和运行
 
@@ -253,3 +253,78 @@ sentence_id 为 4，长度 19，mask 为 4。
 
 本阶段新增 11 项测试，加上原有 29 项，共 **40 项全部通过**。
 仅验证了上述固定小实例，未进行正式 100 题 benchmark，未实现开放改进方案或 Stage 4。
+
+
+## Stage 4：正式 benchmark 与证据分析
+
+新增 `src/evaluate.py`（独立评测与宏平均）、`src/experiment.py`（固定实验与计时）、
+`src/analyze_results.py`（读取固定结果进行预算统计、案例提取和摘要输出），
+及 `tests/test_evaluate.py`、`tests/test_experiment.py`。
+没有改动三种算法、预处理逻辑或并列规则，也未实现开放改进方案或最终 PDF 报告。
+
+复现命令：
+
+```sh
+python3 -m src.experiment
+python3 -m src.analyze_results
+python3 -m unittest discover -s tests -v
+```
+
+experiment 自动在末尾调用分析并保存摘要；单独执行 analyze_results 只读取已保存的
+选择结果，不重新选择或计时。因此第二条命令可重复生成分析而不改变运行时间。
+
+实验核验原始文件 SHA-256、7405 条记录及 `sample_ids.json`，
+严格使用原始顺序前 100 题、每题完整候选集合。
+三种方法 × 预算 60/120/240 × 100 题，共 900 条正式结果，120 为主实验。
+先完成全部选择与正确性检查并固定内存结果，然后重新读取标注构造 EvaluationReference，
+评测、案例分析均在此之后进行。标注不参与算法、参数、候选或并列决策。
+
+证据 ID 为 `(title, sentence_id)`。S 为选中 ID 集合，G 为去重支持句集合，
+Evidence Recall = |S∩G|/|G|，Full Evidence = G⊆S。
+发现空 G 或支持句无法匹配候选时抛出包含题目 ID 的异常，不跳过或修订标注。
+本次 100 题均为非空参考，全部支持句能够匹配候选。
+平均 Evidence Recall 为逐题召回率的算术平均，Full Evidence Rate 为完整保留题数/100。
+CSV 中比例均为 0～1，没有做 micro-average。
+
+计时采用 `time.perf_counter_ns()`；正式计时前每种方法在第一题 B=120 上预热一次。
+按题目、预算、方法的固定顺序串行执行；每个组合调用 5 次，确认结果完全一致，
+取 5 次算法调用耗时中位数（ns/1e6 转为 ms），最终对 100 题中位数做算术平均。
+仅包围算法函数调用，包含结果构造和 DP 回溯，排除所有文件读取、预处理、评测、日志和保存。
+系统环境存于 per_question.json：本次 Python 3.9.6，macOS-26.5-arm64-arm-64bit，
+架构 arm64，processor arm。计时受主机负载影响，重新运行数值可能变化。
+
+输出文件：
+
+- `results/metrics.csv`：9 行方法/预算汇总指标，保留浮点精度。
+- `results/per_question.json`：environment、correctness、records（900 条逐题结果）。
+- `results/budget_analysis.json`：6 个预算转移的覆盖/召回增平降、Full Evidence 四类转移、
+  平均词数和耗时变化；另含全部指定特殊现象事件及计数。
+- `results/cases.json`：A～F 分类匹配数、每类原始顺序前 3 题的代表 ID、去重案例详情，
+  包括支持句正文、选中单元正文、长度/关键词、遗漏支持句和指标；额外含第一题全部 9 组结果。
+- `results/benchmark_output.txt`：完整控制台摘要、环境、9 行指标、检查结果、预算统计、案例数量和输出路径。
+
+每条结果检查 index 唯一、顺序、候选有效性及直接计算的长度、mask、覆盖数、预算；
+每个题目/预算检查 DP 覆盖不劣于另外两种方法，同覆盖时 DP 词数不多于它们；
+检查 DP 覆盖随预算不下降。所有 900 条、600 次方法比较、200 个 DP 预算转移均 PASS。
+Evidence Recall 或 Greedy 覆盖不要求单调。
+
+预算分析按每题成对比较，不用聚合均值替代题目变化计数。
+Full Evidence 记录 False→False、False→True、True→False、True→True 全部四种变化。
+特殊现象计数以“题目、预算转移”为单位，案例分类计数以不同题目为单位。
+A～D、F 以 B=120 判断，E 检索两个相邻预算转移；每类最多保留 3 题，
+共享题目只存一份详情，用 representative_for 记录它代表哪些类别。
+E 类详情额外保存所有三个预算，以便核对召回下降；所有案例都保留三种方法结果。
+
+本次分类匹配数：A=1、B=53、C=33、D=28、E=4、F=2；
+分别保留 1、3、3、3、3、2 个代表，跨类别去重后共 9 道真实问题。
+DP 召回下降事件 4 次（均为 60→120），Greedy 覆盖下降和召回下降事件均为 0。
+Static Ranking 在 60→120 有 1 题覆盖下降和 1 题召回下降，按实记录，未将其作为算法错误。
+主实验 DP 平均覆盖 8.04，高于 Greedy 的 8.02；其平均召回约 0.468667，
+低于 Greedy 的约 0.483167，说明关键词目标最优不能保证支持证据保留最好。
+完整指标及实际案例见上述结果文件。
+
+本次新增 15 项评测与实验测试，连同原有测试共 55 项全部通过。
+另独立从原始 context/supporting_facts 复核了已保存的全部 900 条结果和 9 行汇总。
+原始数据集保持 Git 忽略且未被跟踪，无额外辅助文件。
+
+Stage 4 到此停止，不进入 Stage 5。

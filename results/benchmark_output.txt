@@ -1,0 +1,29 @@
+Benchmark: 100 questions, 3 methods, budgets 60/120/240; 900 records
+Environment: {"python": "3.9.6", "os": "macOS-26.5-arm64-arm-64bit", "architecture": "arm64", "processor": "arm", "timer": "time.perf_counter_ns", "warmup_calls_per_method": 1, "repeats": 5, "per_question_runtime": "median of 5 calls, ns / 1e6", "aggregate_runtime": "arithmetic mean over 100 question medians", "timing_scope": "algorithm call only, including result construction and DP recovery"}
+method,budget,num_questions,avg_coverage,avg_length,avg_evidence_recall,full_evidence_rate,avg_runtime_ms
+static_ranking,60,100,6.16,55.48,0.4215,0.1,0.02081254
+static_ranking,120,100,7.11,114.97,0.5865,0.28,0.02105089
+static_ranking,240,100,7.62,233.88,0.7165,0.41,0.02178084
+greedy,60,100,7.08,44.79,0.38566666666666666,0.04,0.04528754
+greedy,120,100,8.02,66.77,0.4831666666666667,0.17,0.06645123
+greedy,240,100,8.07,68.67,0.4965,0.18,0.06962422
+dynamic_programming,60,100,7.27,45.55,0.41483333333333333,0.08,7.22442175
+dynamic_programming,120,100,8.04,61.6,0.4686666666666667,0.16,7.39408246
+dynamic_programming,240,100,8.07,62.62,0.48033333333333333,0.17,7.40329882
+DP correctness: {"status": "PASS", "selection_records_checked": 900, "dp_comparisons_checked": 600, "dp_budget_transitions_checked": 200, "reference_validation": "PASS: all nonempty and all facts match candidates", "five_repeat_results_identical": true}
+Budget changes (increase/unchanged/decrease):
+{"method": "static_ranking", "from_budget": 60, "to_budget": 120, "coverage": {"increase": 49, "unchanged": 50, "decrease": 1}, "evidence_recall": {"increase": 37, "unchanged": 62, "decrease": 1}, "full_evidence_transitions": {"False->False": 72, "False->True": 18, "True->False": 0, "True->True": 10}, "avg_length_delta": 59.49, "avg_runtime_ms_delta": 0.00023834999999999997}
+{"method": "static_ranking", "from_budget": 120, "to_budget": 240, "coverage": {"increase": 32, "unchanged": 68, "decrease": 0}, "evidence_recall": {"increase": 26, "unchanged": 74, "decrease": 0}, "full_evidence_transitions": {"False->False": 59, "False->True": 13, "True->False": 0, "True->True": 28}, "avg_length_delta": 118.91, "avg_runtime_ms_delta": 0.00072995}
+{"method": "greedy", "from_budget": 60, "to_budget": 120, "coverage": {"increase": 62, "unchanged": 38, "decrease": 0}, "evidence_recall": {"increase": 21, "unchanged": 79, "decrease": 0}, "full_evidence_transitions": {"False->False": 83, "False->True": 13, "True->False": 0, "True->True": 4}, "avg_length_delta": 21.98, "avg_runtime_ms_delta": 0.02116369}
+{"method": "greedy", "from_budget": 120, "to_budget": 240, "coverage": {"increase": 5, "unchanged": 95, "decrease": 0}, "evidence_recall": {"increase": 3, "unchanged": 97, "decrease": 0}, "full_evidence_transitions": {"False->False": 82, "False->True": 1, "True->False": 0, "True->True": 17}, "avg_length_delta": 1.9, "avg_runtime_ms_delta": 0.0031729899999999997}
+{"method": "dynamic_programming", "from_budget": 60, "to_budget": 120, "coverage": {"increase": 54, "unchanged": 46, "decrease": 0}, "evidence_recall": {"increase": 17, "unchanged": 79, "decrease": 4}, "full_evidence_transitions": {"False->False": 82, "False->True": 10, "True->False": 2, "True->True": 6}, "avg_length_delta": 16.05, "avg_runtime_ms_delta": 0.16966070999999994}
+{"method": "dynamic_programming", "from_budget": 120, "to_budget": 240, "coverage": {"increase": 3, "unchanged": 97, "decrease": 0}, "evidence_recall": {"increase": 3, "unchanged": 97, "decrease": 0}, "full_evidence_transitions": {"False->False": 83, "False->True": 1, "True->False": 0, "True->True": 16}, "avg_length_delta": 1.02, "avg_runtime_ms_delta": 0.00921636000000004}
+Phenomena: {"dp_recall_decrease_with_nondecreasing_coverage": 4, "greedy_coverage_decrease": 0, "greedy_recall_decrease": 0}
+Case category matches: {"A": 1, "B": 53, "C": 33, "D": 28, "E": 4, "F": 2}
+Saved representative counts: {"A": 1, "B": 3, "C": 3, "D": 3, "E": 3, "F": 2}
+Distinct representative questions: 9
+/Users/kodia/Desktop/evidence-selection/results/metrics.csv
+/Users/kodia/Desktop/evidence-selection/results/per_question.json
+/Users/kodia/Desktop/evidence-selection/results/cases.json
+/Users/kodia/Desktop/evidence-selection/results/budget_analysis.json
+/Users/kodia/Desktop/evidence-selection/results/benchmark_output.txt
