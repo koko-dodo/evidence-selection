@@ -1,0 +1,37 @@
+Exploratory same-sample improvement: 100 questions, B=120; policies fixed before evaluation
+Environment: {"python": "3.9.6", "os": "macOS-26.5-arm64-arm-64bit", "architecture": "arm64", "processor": "arm", "timing": "perf_counter_ns; one warmup per method; median of 5 full two-stage calls; mean of 100 medians", "includes": "DP, entity discovery or fill, sorting, result and trace construction", "excludes": "trace replay, input loading, preprocessing, evaluation, case analysis, logging, saving", "baseline_timing": "Stage 4 stored measurements; cross-run deltas, not paired overhead estimates", "stage4_environment": {"python": "3.9.6", "os": "macOS-26.5-arm64-arm-64bit", "architecture": "arm64", "processor": "arm", "timer": "time.perf_counter_ns", "warmup_calls_per_method": 1, "repeats": 5, "per_question_runtime": "median of 5 calls, ns / 1e6", "aggregate_runtime": "arithmetic mean over 100 question medians", "timing_scope": "algorithm call only, including result construction and DP recovery"}}
+method,budget,num_questions,avg_coverage,avg_length,avg_evidence_recall,full_evidence_rate,avg_runtime_ms
+static_ranking,120,100,7.11,114.97,0.5865,0.28,0.02105089
+greedy,120,100,8.02,66.77,0.4831666666666667,0.17,0.06645123
+dynamic_programming,120,100,8.04,61.6,0.4686666666666667,0.16,7.39408246
+dp_entity_expansion,120,100,8.04,77.15,0.5611666666666667,0.24,7.55423745
+dp_static_fill,120,100,8.04,114.94,0.649,0.36,7.64158622
+dp_entity_expansion: {"questions_with_new_entities": 37, "questions_with_added_evidence": 34, "questions_with_zero_keyword_additions": 5, "recall_increase": 20, "recall_unchanged": 80, "recall_decrease": 0, "avg_added_length": 15.55, "avg_runtime_ms_delta_vs_stage4_dp": 0.16015499000000008}
+dp_static_fill: {"questions_with_new_entities": 0, "questions_with_added_evidence": 96, "questions_with_zero_keyword_additions": 0, "recall_increase": 37, "recall_unchanged": 63, "recall_decrease": 0, "avg_added_length": 53.34, "avg_runtime_ms_delta_vs_stage4_dp": 0.24750376}
+Correctness PASS: 200 selections preserve DP, satisfy budget and direct length/mask checks; coverage/recall never decrease
+Stage 4 outputs unchanged; no policy tuning after evaluation.
+Representative cases: 5a8b57f25542995d1e6f1371, 5a8c7595554299585d9e36b6, 5a87ab905542996e4f3088c1
+5a8b57f25542995d1e6f1371: Were Scott Derrickson and Ed Wood of the same nationality?
+Stage one: [4, 10, 32]
+Entities: ['Ed Wood']
+Ranked candidates: [16]
+Added units (index, support): [(16, True)]
+Remaining budget: 59 -> 38
+Coverage/recall/full before -> after: (4, 0.0, False) -> (4, 0.5, False)
+5a8c7595554299585d9e36b6: What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?
+Stage one: [17, 22]
+Entities: ['Shirley Temple']
+Ranked candidates: [4, 5]
+Added units (index, support): [(4, True)]
+Remaining budget: 56 -> 19
+Coverage/recall/full before -> after: (8, 0.3333333333333333, False) -> (8, 0.6666666666666666, False)
+5a87ab905542996e4f3088c1: The arena where the Lewiston Maineiacs played their home games can seat how many people?
+Stage one: [38, 64, 68]
+Entities: ['Androscoggin Bank Colisée']
+Ranked candidates: [54, 55]
+Added units (index, support): [(54, True)]
+Remaining budget: 62 -> 27
+Coverage/recall/full before -> after: (10, 0.5, False) -> (10, 1.0, True)
+/Users/kodia/Desktop/evidence-selection/results/improved_metrics.csv
+/Users/kodia/Desktop/evidence-selection/results/improved_cases.json
+/Users/kodia/Desktop/evidence-selection/results/improved_output.txt

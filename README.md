@@ -1,6 +1,6 @@
 # Evidence Selection using Greedy and Dynamic Programming
 
-算法课程第五次大作业。已完成 Stage 1 数据预处理、Stage 2 三种算法及基础单元测试、Stage 3 真实小实例 DP 枚举验证及 Stage 4 正式 benchmark 和证据分析；不包含实验报告。
+算法课程第五次大作业。已完成 Stage 1 数据预处理、Stage 2 三种算法及基础单元测试、Stage 3 真实小实例 DP 枚举验证、Stage 4 正式 benchmark 和证据分析及 Stage 5 两阶段扩展探索实验；不包含实验报告。
 
 ## 环境和运行
 
@@ -328,3 +328,117 @@ Static Ranking 在 60→120 有 1 题覆盖下降和 1 题召回下降，按实�
 原始数据集保持 Git 忽略且未被跟踪，无额外辅助文件。
 
 Stage 4 到此停止，不进入 Stage 5。
+
+
+## Stage 5：两阶段实体扩展与预算填充对照
+
+动机：DP 优化问题关键词覆盖，可能忽略与答案相关但不含问题关键词的第二跳证据，
+且最小词数的并列目标常留下预算。新增 `src/improved_selection.py`、
+`src/improved_experiment.py` 和 `tests/test_improved_selection.py`。
+本策略完全按预先指定规则固定，没有依据真实召回率调参；这是同一前 100 题上的
+**探索性改进实验**，不声称是独立测试集上的泛化性能。
+
+可观察信息仅为 SelectionInput 的问题关键词、标题、正文、长度、mask、句子编号及 index。
+接口 `dp_entity_expansion(selection_input, budget)` 和
+`dp_static_fill(selection_input, budget)` 均返回已有不可变 SelectionResult。
+两种 trace 接口参数相同，额外返回逐步决策，不接收任何评测标注。
+
+伪代码：
+
+```text
+first = existing_DP(input, budget)
+retain all first indices; remaining = budget - first.length
+Entity Expansion:
+    tokenize each first-stage sentence body independently
+    visit unique context titles in original order
+    discard empty/stopword-only titles and titles already selected in first
+    discover titles whose complete token sequence occurs contiguously in a body
+    candidates = unselected units belonging to discovered titles
+    sort by (-own_coverage, sentence_id, length, index)
+Static Fill:
+    candidates = unselected units with own_coverage > 0
+    sort by (-own_coverage, length, index)
+for candidate in fixed sorted candidates:
+    if length <= remaining: add and reduce remaining
+return union(first, added), with indices in original order
+```
+
+分词复用原 tokenize，标题与正文均小写；逐句连续完整 token 匹配，不做子字符串匹配，
+不跨句拼接，不将第一阶段标题当正文，不进行第三轮递归扩展。
+同一标题以原始 title 字符串去重，按 context 首次出现顺序记录；
+不同原始标题即使 token 序列相同仍是不同标题实体，符合数据的标题 ID 语义。
+实体候选允许 mask=0；填充对照只补充 mask>0，不重新计算排名。
+没有预算时仍记录发现标题和候选，但不选入无法容纳的单元。
+
+先完成 200 组选择，再读取参考标注用于评测与案例注释。每种方法在第一题 B=120
+不计时预热一次，每组重复 5 次取中位数，最后平均 100 题中位数，使用 perf_counter_ns。
+计时包含两阶段全部计算、结果和 trace 构造；trace 的额外回放校验、输入读取、
+评测和保存不计时。回放结果及 5 次重复结果均验证一致。
+第一阶段与 Stage 4 固定 DP 结果核对，所有结果检查预算、长度、mask、无重复、
+保留第一阶段全部证据，覆盖数及召回均不下降，200 组全部 PASS。
+召回不下降由集合包含关系保证，不能解释为一定改善召回。
+
+```sh
+python3 -m src.improved_experiment
+python3 -m unittest discover -s tests -v
+```
+
+只写入以下新文件，不覆盖 Stage 4：
+
+- `results/improved_metrics.csv`：B=120 的 3 个历史基线与 2 个新方法，共 5 行指标。
+- `results/improved_cases.json`：环境、额外统计、检查信息、全部 200 条结果及逐题 trace，
+  另含 3 个代表案例的第一阶段正文、匹配标题、第二阶段完整排序、预算变化、
+  新增证据正文及事后加入的支持句标记，以及前后指标和 Static Fill 对照。
+- `results/improved_output.txt`：完整终端摘要、统计和案例决策概览。
+
+运行前后核对 Stage 4 五个结果文件的 SHA-256，确认均未改变。
+原有预处理、三种算法和并列规则未修改。无额外辅助文件。
+
+实际 B=120 结果：
+
+| 方法 | 平均覆盖 | 平均词数 | 平均 Evidence Recall | Full Evidence Rate | 平均 ms |
+| --- | --- | --- | --- | --- | --- |
+| Static Ranking（Stage 4） | 7.11 | 114.97 | 0.5865 | 0.28 | 0.02105089 |
+| Greedy（Stage 4） | 8.02 | 66.77 | 0.4831666667 | 0.17 | 0.06645123 |
+| DP（Stage 4） | 8.04 | 61.60 | 0.4686666667 | 0.16 | 7.39408246 |
+| DP + Entity Expansion | 8.04 | 77.15 | 0.5611666667 | 0.24 | 7.55423745 |
+| DP + Static Fill | 8.04 | 114.94 | 0.649 | 0.36 | 7.64158622 |
+
+实体扩展：37 题发现新标题，34 题实际补充，其中 5 题补充零关键词证据；
+相对 DP 召回增加/不变/下降为 20/80/0，平均新增 15.55 词，平均耗时差 +0.16015499 ms。
+Static Fill：96 题补充，零关键词补充为 0；召回变化 37/63/0，平均新增 53.34 词，
+平均耗时差 +0.24750376 ms。该方法不执行实体发现，发现标题统计为 0。
+时间差使用 Stage 4 历史 DP 耗时作减法，属于跨运行比较，不能当作精确配对的扩展开销。
+新实验环境为 Python 3.9.6、macOS-26.5-arm64-arm-64bit、arm64。
+
+实体扩展平均召回提高 9.25 个百分点，但低于 Static Fill 的提高约 18.0333 个百分点，
+也低于原 Static Ranking。逐题与 Fill 比较为 11 题更高、59 题相同、30 题更低。
+因此本实验不支持“实体扩展优于简单填充”的结论；实体扩展使用词数更少，但留下更多预算。
+
+真实案例 `5a8c7595554299585d9e36b6`：问题询问《Kiss and Tell》中
+Corliss Archer 扮演者所担任的政府职务。第一阶段单元 17 正文包含
+“Shirley Temple as Corliss Archer”，发现完整标题 Shirley Temple，候选依次为 4、5。
+两者自身问题关键词覆盖均为 0；剩余预算 56，选入长 37 的单元 4 后剩 19，
+长 27 的单元 5 无法放入而跳过。新增单元 4 为真实支持句，召回从 1/3 提高到 2/3，
+覆盖数仍为 8，Full Evidence 仍为 False。这也展示了固定句序规则可能遗漏后面的信息。
+案例 `5a87ab905542996e4f3088c1` 从单元 64 发现 Androscoggin Bank Colisée，
+补充支持句 54，剩余预算 62→27，召回 0.5→1，Full Evidence False→True。
+代表案例按原始样本顺序从实体扩展召回增加的题目中选取前 3 题。
+若没有改善则回退为实际补充、仅发现、首题，该回退不会更改选择策略。
+
+复杂度：令 n 为候选数，S=2^m，T 为去重标题数，H 为最长标题 token 数，
+P 为第一阶段正文 token 总数加句子数，C 为需要分词的正文和标题总字符数。
+沿用原 DP，时间为 O((n+1)S+n log n)、空间为 O((n+1)S+n)。
+当前朴素滑窗使用列表切片和比较，实体扩展总时间为
+O((n+1)S+n log n+C+T·P·H)，空间为 O((n+1)S+n+C)，含结果及 trace。
+Static Fill 总时间 O((n+1)S+n log n)，空间 O((n+1)S+n)。
+小 mask 按位操作视为常数；真实运行时间包含完整 DP，并非只测扩展过程。
+
+局限：标题不一定在正文中以完整形式出现，别名、缩写和 Unicode 的 ASCII 分词损失
+会导致漏匹配；字面匹配也可能关联同名或无关实体。候选排序不保证最相关支持句先入选，
+且预算可阻止后续句子被选中；固定保留第一阶段错误证据无法回收其预算。
+更长上下文有额外计算成本且可能引入干扰，召回上升不代表答案质量提升。
+
+新增 13 项测试，连同原有测试共 68 项通过，覆盖完整 token 匹配、排序、零关键词补充、
+预算、第一阶段保留、结果一致性、无递归及 Static Fill。
+Stage 5 到此停止，不进入 Stage 6，不生成最终 PDF 报告。

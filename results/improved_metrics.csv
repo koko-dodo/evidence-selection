@@ -1,0 +1,6 @@
+method,budget,num_questions,avg_coverage,avg_length,avg_evidence_recall,full_evidence_rate,avg_runtime_ms
+static_ranking,120,100,7.11,114.97,0.5865,0.28,0.02105089
+greedy,120,100,8.02,66.77,0.4831666666666667,0.17,0.06645123
+dynamic_programming,120,100,8.04,61.6,0.4686666666666667,0.16,7.39408246
+dp_entity_expansion,120,100,8.04,77.15,0.5611666666666667,0.24,7.55423745
+dp_static_fill,120,100,8.04,114.94,0.649,0.36,7.64158622
