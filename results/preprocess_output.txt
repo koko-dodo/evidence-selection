@@ -1,0 +1,14 @@
+原始数据集题目总数: 7405
+实际选取的题目数: 100
+第一题 _id: 5a8b57f25542995d1e6f1371
+最后一题 _id: 5a84c4135542994c784dda31
+候选证据单元数量: min=11, max=75, mean=41.18
+问题关键词数量: min=4, max=12, mean=8.77
+关键词数量频数: {"4": 2, "5": 9, "6": 9, "7": 16, "8": 12, "9": 11, "10": 10, "11": 9, "12": 22}
+第一题完整 question: Were Scott Derrickson and Ed Wood of the same nationality?
+第一题关键词: ["scott", "derrickson", "wood", "same", "nationality"]
+第一题前 3 个证据单元:
+{"index": 0, "title": "Ed Wood (film)", "sentence_id": 0, "sentence": "Ed Wood is a 1994 American biographical period comedy-drama film directed and produced by Tim Burton, and starring Johnny Depp as cult filmmaker Ed Wood.", "length": 29, "keywords": ["wood"], "mask": 4}
+{"index": 1, "title": "Ed Wood (film)", "sentence_id": 1, "sentence": " The film concerns the period in Wood's life when he made his best-known films as well as his relationship with actor Bela Lugosi, played by Martin Landau.", "length": 32, "keywords": ["wood"], "mask": 4}
+{"index": 2, "title": "Ed Wood (film)", "sentence_id": 2, "sentence": " Sarah Jessica Parker, Patricia Arquette, Jeffrey Jones, Lisa Marie, and Bill Murray are among the supporting cast.", "length": 20, "keywords": ["wood"], "mask": 4}
+sample_ids.json 保存路径: /Users/kodia/Desktop/evidence-selection/results/sample_ids.json
